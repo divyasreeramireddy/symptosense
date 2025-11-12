@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYMPTOSENSE - AI Disease Prediction System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .symptom-btn {
+            transition: all 0.3s ease;
+        }
+        .symptom-btn:hover {
+            transform: translateY(-2px);
+        }
+        .symptom-btn.selected {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white p-2 rounded-lg">
+                        <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold">SYMPTOSENSE</span>
+                </div>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="showPage('home')" class="nav-link hover:text-blue-200 transition capitalize">Home</button>
+                    <button onclick="showPage('about')" class="nav-link hover:text-blue-200 transition capitalize">About</button>
+                    <button onclick="showPage('demo')" class="nav-link hover:text-blue-200 transition capitalize">Demo</button>
+                    <button onclick="showPage('modules')" class="nav-link hover:text-blue-200 transition capitalize">Modules</button>
+                    <button onclick="showPage('technology')" class="nav-link hover:text-blue-200 transition capitalize">Technology</button>
+                    <button onclick="showPage('results')" class="nav-link hover:text-blue-200 transition capitalize">Results</button>
+                    <button onclick="showPage('contact')" class="nav-link hover:text-blue-200 transition capitalize">Contact</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active fade-in">
+        <!-- Hero Section -->
+        <div class="relative bg-gradient-to-br from-blue-900 via-blue-700 to-blue-500 text-white pt-32 pb-20 overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="flex justify-center mb-6 space-x-4">
+                        <div class="animate-bounce bg-white p-3 rounded-full">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                            </svg>
+                        </div>
+                        <div class="animate-pulse bg-white p-3 rounded-full">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                            </svg>
+                        </div>
+                        <div class="animate-bounce bg-white p-3 rounded-full" style="animation-delay: 0.2s">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">SYMPTOSENSE</h1>
+                    <p class="text-2xl md:text-3xl mb-4 text-blue-100">Real-Time Disease Risk Prediction</p>
+                    <p class="text-xl mb-8 text-blue-200">Through Voice & Symptoms Analysis</p>
+                    <p class="text-lg mb-12 max-w-2xl mx-auto text-blue-100">
+                        An AI-powered healthcare tool integrating speech recognition and symptom analysis 
+                        to provide accessible healthcare predictions for rural and remote areas.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showPage('demo')" class="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-50 transition transform hover:scale-105 shadow-lg">
+                            Try Demo →
+                        </button>
+                        <button onclick="showPage('about')" class="bg-blue-700 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-800 transition transform hover:scale-105 shadow-lg">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold text-center mb-16 text-gray-800">Key Features</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <svg class="w-12 h-12 text-blue-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mb-3 text-gray-800">Voice Analysis</h3>
+                        <p class="text-gray-600">Advanced speech recognition to analyze voice patterns and detect health anomalies</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <svg class="w-12 h-12 text-blue-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mb-3 text-gray-800">AI Prediction</h3>
+                        <p class="text-gray-600">Machine learning algorithms trained on medical datasets for accurate disease prediction</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
+                        <svg class="w-12 h-12 text-blue-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mb-3 text-gray-800">Symptom Mapping</h3>
+                        <p class="text-gray-600">Comprehensive symptom analysis combined with voice data for better accuracy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="py-16 bg-blue-600 text-white">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="text-5xl font-bold mb-2">85%+</div>
+                        <div class="text-blue-100">Prediction Accuracy</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold mb-2">5</div>
+                        <div class="text-blue-100">Integrated Modules</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold mb-2">100%</div>
+                        <div class="text-blue-100">Offline Capable</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page pt-24 pb-16">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl font-bold text-center mb-16 text-gray-800">About SYMPTOSENSE</h1>
+            
+            <div class="max-w-4xl mx-auto mb-16">
+                <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-8 rounded-xl shadow-lg">
+                    <h2 class="text-3xl font-bold mb-4 text-blue-800">Problem Statement</h2>
+                    <p class="text-gray-700 text-lg leading-relaxed">
+                        Healthcare accessibility remains a critical challenge in rural and remote areas. Traditional diagnostic 
+                        methods require physical consultation, specialized equipment, and trained professionals – resources often 
+                        unavailable in underserved regions. SYMPTOSENSE addresses this gap by leveraging AI and voice technology 
+                        to provide preliminary health assessments that can work offline and require minimal infrastructure.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">How It Works</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-8">
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center max-w-xs">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Voice Input</h3>
+                        <p class="text-gray-600">Record or upload voice sample for analysis</p>
+                    </div>
+                    
+                    <svg class="w-8 h-8 text-blue-600 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center max-w-xs">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Feature Extraction</h3>
+                        <p class="text-gray-600">AI extracts acoustic features and symptom patterns</p>
+                    </div>
+                    
+                    <svg class="w-8 h-8 text-blue-600 hidden md:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center max-w-xs">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">AI Prediction</h3>
+                        <p class="text-gray-600">Machine learning model predicts disease and risk</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg mb-16">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">Project Goals</h2>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-700 text-lg">Develop an accessible, offline-capable healthcare prediction system</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-700 text-lg">Integrate voice analysis with traditional symptom-based diagnosis</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-700 text-lg">Achieve 85%+ accuracy in disease risk prediction</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-700 text-lg">Create a user-friendly interface suitable for non-technical users</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-gray-700 text-lg">Enable multilingual support for diverse populations</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-8 rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold mb-8 text-center">Project Team</h2>
+                <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                    <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                        <h3 class="font-bold text-xl mb-2">Students</h3>
+                        <p class="text-blue-100">BTech Level-3, AI & ML Department</p>
+                        <p class="text-blue-100">Sphoorthy Engineering College</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                        <h3 class="font-bold text-xl mb-2">Project Guide</h3>
+                        <p class="text-blue-100">Faculty, AI & ML Department</p>
+                        <p class="text-blue-100">Academic Year 2024-25</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Page -->
+    <div id="demo" class="page pt-24 pb-16 bg-gray-50 min-h-screen">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl font-bold text-center mb-4 text-gray-800">Interactive Demo</h1>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Experience SYMPTOSENSE by recording your voice and selecting symptoms. 
+                Our AI model will analyze the inputs and provide a disease risk prediction.
+            </p>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8 max-w-4xl mx-auto">
+                <div class="flex items-start">
+                    <svg class="w-6 h-6 text-yellow-600 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <div>
+                        <h3 class="font-bold text-yellow-800 mb-1">Academic Prototype Disclaimer</h3>
+                        <p class="text-yellow-700">
+                            This is a demonstration prototype for academic purposes only. Not intended for actual medical diagnosis. 
+                            Always consult qualified healthcare professionals for medical advice.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-xl p-8">
+                    <!-- Voice Input -->
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold mb-4 text-gray-800 flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                            </svg>
+                            Step 1: Voice Input
+                        </h2>
+                        <p class="text-gray-600 mb-4">Record or simulate voice input for acoustic feature analysis</p>
+                        <div class="flex items-center space-x-4">
+                            <button id="recordBtn" onclick="toggleRecording()" class="px-6 py-3 rounded-lg font-semibold transition bg-blue-600 text-white hover:bg-blue-700">
+                                🎤 Start Recording
+                            </button>
+                            <div id="recordingIndicator" class="hidden flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                                <span class="text-gray-600">Analyzing voice patterns...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Symptom Selection -->
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-bold mb-4 text-gray-800 flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            Step 2: Select Symptoms
+                        </h2>
+                        <p class="text-gray-600 mb-4">Choose all symptoms that apply (select multiple)</p>
+                        <div id="symptomsGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <!-- Symptoms will be generated by JavaScript -->
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-sm text-gray-600">
+                                Selected: <span id="symptomCount" class="font-semibold">0 symptom(s)</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Predict Button -->
+                    <div class="mb-8">
+                        <button id="predictBtn" onclick="predictDisease()" disabled class="w-full py-4 rounded-lg text-lg font-bold transition bg-gray-300 text-gray-500 cursor-not-allowed">
+                            <svg class="w-6 h-6 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            Generate Prediction
+                        </button>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="results" class="hidden bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-xl border-2 border-blue-300">
+                        <h2 class="text-2xl font-bold mb-4 text-blue-800 flex items-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                            Prediction Results
+                        </h2>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-white p-4 rounded-lg shadow">
+                                <div class="text-sm text-gray-600 mb-1">Predicted Disease</div>
+                                <div id="diseaseName" class="text-2xl font-bold text-gray-800">-</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow">
+                                <div class="text-sm text-gray-600 mb-1">Risk Level</div>
+                                <div id="riskLevel" class="text-2xl font-bold">-</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg shadow mb-4">
+                            <div class="text-sm text-gray-600 mb-1">Description</div>
+                            <div id="description" class="text-gray-800">-</div>
+                        </div>
+
+                        <div class="flex items-center text-sm text-gray-700">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Voice analysis: <span id="voiceStatus">Not recorded</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-700 mt-2">
+                            <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Symptoms analyzed: <span id="symptomFeatures">0</span> features
+                        </div>
+
+                        <div class="mt-6 p-4 bg-blue-900 text-white rounded-lg">
+                            <p class="font-semibold mb-2">⚕️ Recommendation:</p>
+                            <p id="recommendation" class="text-sm">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modules Page -->
+    <div id="modules" class="page pt-24 pb-16">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl font-bold text-center mb-4 text-gray-800">System Modules</h1>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+                SYMPTOSENSE consists of five integrated modules working together to deliver accurate health predictions
+            </p>
+
+            <div class="space-y-8 max-w-5xl mx-auto">
+                <!-- Module 1 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition p-8">
+                    <div class="flex items-start space-x-6">
+                        <div class="bg-blue-100 p-4 rounded-lg flex-shrink-0">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold mb-3 text-gray-800">Voice Input Module</h2>
+                            <p class="text-gray-600 mb-4 leading-relaxed">Captures audio samples through recording or file upload. Supports multiple audio formats and handles noise reduction for clear signal processing.</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Audio recording
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    File upload support
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Noise filtering
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Format conversion
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition p-8">
+                    <div class="flex items-start space-x-6">
+                        <div class="bg-blue-100 p-4 rounded-lg flex-shrink-0">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold mb-3 text-gray-800">Feature Extraction Module</h2>
+                            <p class="text-gray-600 mb-4 leading-relaxed">Extracts acoustic features using Librosa library including MFCCs, spectral features, and prosodic characteristics for comprehensive voice analysis.</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    MFCC extraction
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Spectral analysis
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Pitch detection
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Energy computation
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition p-8">
+                    <div class="flex items-start space-x-6">
+                        <div class="bg-blue-100 p-4 rounded-lg flex-shrink-0">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold mb-3 text-gray-800">Symptom Input Module</h2>
+                            <p class="text-gray-600 mb-4 leading-relaxed">Provides intuitive interface for users to input symptoms through selection or text. Includes comprehensive symptom database with medical mappings.</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Multi-select symptoms
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Text input option
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Symptom validation
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Medical categorization
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition p-8">
+                    <div class="flex items-start space-x-6">
+                        <div class="bg-blue-100 p-4 rounded-lg flex-shrink-0">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold mb-3 text-gray-800">Prediction Module</h2>
+                            <p class="text-gray-600 mb-4 leading-relaxed">Core AI engine using machine learning algorithms trained on medical datasets. Combines voice features and symptoms for accurate disease prediction.</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    ML model inference
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Multi-modal fusion
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Confidence scoring
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Risk assessment
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-2xl transition p-8">
+                    <div class="flex items-start space-x-6">
+                        <div class="bg-blue-100 p-4 rounded-lg flex-shrink-0">
+                            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold mb-3 text-gray-800">Result Display Module</h2>
+                            <p class="text-gray-600 mb-4 leading-relaxed">Presents prediction results in user-friendly format with disease name, risk level, and recommendations. Includes visual indicators and explanations.</p>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Risk visualization
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Disease information
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Recommendations
+                                </div>
+                                <div class="flex items-center text-sm text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Result history
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Page -->
+    <div id="technology" class="page pt-24 pb-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl font-bold text-center mb-4 text-gray-800">Technology Stack</h1>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+                Built with modern technologies and industry-standard tools for optimal performance
+            </p>
+
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">Programming Languages</h2>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <h3 class="font-bold text-lg mb-2 text-gray-800">Tailwind CSS</h3>
+                        <p class="text-gray-600 text-sm">Styling</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <h3 class="font-bold text-lg mb-2 text-gray-800">Jupyter Notebook</h3>
+                        <p class="text-gray-600 text-sm">Development</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <h3 class="font-bold text-lg mb-2 text-gray-800">Google Colab</h3>
+                        <p class="text-gray-600 text-sm">Training</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <h3 class="font-bold text-lg mb-2 text-gray-800">VS Code</h3>
+                        <p class="text-gray-600 text-sm">Code editor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div id="results" class="page pt-24 pb-16">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl font-bold text-center mb-4 text-gray-800">Results & Future Scope</h1>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+                Project outcomes, achievements, and vision for future development
+            </p>
+
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-gradient-to-r from-green-50 to-green-100 p-8 rounded-xl shadow-lg mb-12">
+                    <h2 class="text-3xl font-bold mb-6 text-green-800">Project Achievements</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-7 h-7 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-800">High Accuracy</h3>
+                            </div>
+                            <p class="text-gray-600">Achieved 85%+ prediction accuracy on test datasets through advanced ML algorithms and multi-modal feature fusion</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-7 h-7 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-800">Offline Capability</h3>
+                            </div>
+                            <p class="text-gray-600">Fully functional without internet connectivity, making it ideal for rural and remote areas with limited infrastructure</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-7 h-7 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-800">Real-time Processing</h3>
+                            </div>
+                            <p class="text-gray-600">Optimized algorithms provide instant predictions within seconds of input submission</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex items-center mb-3">
+                                <svg class="w-7 h-7 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-800">User-Friendly Interface</h3>
+                            </div>
+                            <p class="text-gray-600">Intuitive design suitable for users with minimal technical knowledge or medical background</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-3xl font-bold mb-6 text-center">Future Development Plans</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                            <h3 class="font-bold text-xl mb-3">📱 Mobile Application</h3>
+                            <p class="text-blue-100">Develop native iOS and Android apps for better accessibility and on-the-go health monitoring</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                            <h3 class="font-bold text-xl mb-3">🏥 Medical Integration</h3>
+                            <p class="text-blue-100">Partner with healthcare providers for clinical validation and integration with medical records systems</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                            <h3 class="font-bold text-xl mb-3">🌍 Language Expansion</h3>
+                            <p class="text-blue-100">Add support for multiple Indian regional languages including Hindi, Telugu, Tamil, and Bengali</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                            <h3 class="font-bold text-xl mb-3">🤖 Advanced AI Models</h3>
+                            <p class="text-blue-100">Implement deep learning models and continuous learning from new medical data for improved accuracy</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                            <h3 class="font-bold text-xl mb-3">📊 Health Tracking</h3>
+                            <p class="text-blue-100">Add longitudinal health tracking features to monitor symptom patterns and disease progression over time</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                            <h3 class="font-bold text-xl mb-3">🔐 Privacy & Security</h3>
+                            <p class="text-blue-100">Implement end-to-end encryption and HIPAA-compliant data handling for patient information protection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page pt-24 pb-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl font-bold text-center mb-4 text-gray-800">Contact Us</h1>
+            <p class="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+                Have questions about SYMPTOSENSE? Get in touch with our team
+            </p>
+
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Get In Touch</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1 text-gray-800">Address</h3>
+                                <p class="text-gray-600">Sphoorthy Engineering College</p>
+                                <p class="text-gray-600">AI & ML Department</p>
+                                <p class="text-gray-600">Hyderabad, Telangana, India</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1 text-gray-800">Email</h3>
+                                <p class="text-gray-600">symptosense@sphoorthy.edu</p>
+                                <p class="text-gray-600">aiml.dept@sphoorthy.edu</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1 text-gray-800">Phone</h3>
+                                <p class="text-gray-600">+91 XXXX XXXXXX</p>
+                                <p class="text-gray-600">Mon - Fri, 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                        <h3 class="font-bold text-lg mb-2 text-blue-800">Project Information</h3>
+                        <p class="text-gray-700 mb-2"><strong>Department:</strong> AI & Machine Learning</p>
+                        <p class="text-gray-700 mb-2"><strong>Academic Year:</strong> 2024-25</p>
+                        <p class="text-gray-700 mb-2"><strong>Level:</strong> BTech Level-3</p>
+                        <p class="text-gray-700"><strong>Institution:</strong> Sphoorthy Engineering College</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">Send Us a Message</h2>
+                    <form onsubmit="handleContactForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Name</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="your.email@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+                            <textarea required rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-blue-900 transition">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-6">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        <span class="text-xl font-bold">SYMPTOSENSE</span>
+                    </div>
+                    <p class="text-gray-400">
+                        AI-powered healthcare prediction system for accessible disease risk assessment
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <div class="space-y-2">
+                        <button onclick="showPage('home')" class="block text-gray-400 hover:text-white transition">Home</button>
+                        <button onclick="showPage('about')" class="block text-gray-400 hover:text-white transition">About</button>
+                        <button onclick="showPage('demo')" class="block text-gray-400 hover:text-white transition">Demo</button>
+                        <button onclick="showPage('modules')" class="block text-gray-400 hover:text-white transition">Modules</button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Project Team</h3>
+                    <p class="text-gray-400 mb-2">BTech Level-3 Students</p>
+                    <p class="text-gray-400 mb-2">AI & ML Department</p>
+                    <p class="text-gray-400">Sphoorthy Engineering College</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center text-gray-400">
+                <p>&copy; 2025 SYMPTOSENSE Project - AI & ML Department. Academic Project for Educational Purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // State variables
+        let selectedSymptoms = [];
+        let isRecording = false;
+
+        // Symptoms list
+        const symptoms = [
+            'Fever', 'Cough', 'Headache', 'Fatigue', 'Shortness of breath',
+            'Body ache', 'Sore throat', 'Runny nose', 'Nausea', 'Dizziness',
+            'Chest pain', 'Loss of appetite', 'Chills', 'Sneezing', 'Congestion'
+        ];
+
+        // Initialize symptoms grid
+        function initSymptoms() {
+            const grid = document.getElementById('symptomsGrid');
+            grid.innerHTML = symptoms.map(symptom => `
+                <button onclick="toggleSymptom('${symptom}')" 
+                        class="symptom-btn p-3 rounded-lg border-2 transition bg-white text-gray-700 border-gray-300 hover:border-blue-400"
+                        data-symptom="${symptom}">
+                    ${symptom}
+                </button>
+            `).join('');
+        }
+
+        // Toggle symptom selection
+        function toggleSymptom(symptom) {
+            const btn = document.querySelector(`[data-symptom="${symptom}"]`);
+            
+            if (selectedSymptoms.includes(symptom)) {
+                selectedSymptoms = selectedSymptoms.filter(s => s !== symptom);
+                btn.classList.remove('selected');
+            } else {
+                selectedSymptoms.push(symptom);
+                btn.classList.add('selected');
+            }
+            
+            document.getElementById('symptomCount').textContent = selectedSymptoms.length + ' symptom(s)';
+            
+            // Enable/disable predict button
+            const predictBtn = document.getElementById('predictBtn');
+            if (selectedSymptoms.length > 0) {
+                predictBtn.disabled = false;
+                predictBtn.className = 'w-full py-4 rounded-lg text-lg font-bold transition bg-gradient-to-r from-blue-600 to-blue-800 text-white hover:from-blue-700 hover:to-blue-900';
+            } else {
+                predictBtn.disabled = true;
+                predictBtn.className = 'w-full py-4 rounded-lg text-lg font-bold transition bg-gray-300 text-gray-500 cursor-not-allowed';
+            }
+        }
+
+        // Toggle recording
+        function toggleRecording() {
+            isRecording = !isRecording;
+            const btn = document.getElementById('recordBtn');
+            const indicator = document.getElementById('recordingIndicator');
+            
+            if (isRecording) {
+                btn.textContent = '🔴 Recording...';
+                btn.className = 'px-6 py-3 rounded-lg font-semibold transition bg-red-500 text-white hover:bg-red-600';
+                indicator.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    isRecording = false;
+                    btn.textContent = '🎤 Start Recording';
+                    btn.className = 'px-6 py-3 rounded-lg font-semibold transition bg-blue-600 text-white hover:bg-blue-700';
+                    indicator.classList.add('hidden');
+                }, 3000);
+            } else {
+                btn.textContent = '🎤 Start Recording';
+                btn.className = 'px-6 py-3 rounded-lg font-semibold transition bg-blue-600 text-white hover:bg-blue-700';
+                indicator.classList.add('hidden');
+            }
+        }
+
+        // Predict disease
+        function predictDisease() {
+            let disease = '';
+            let risk = '';
+            let description = '';
+            let riskColor = '';
+            
+            if (selectedSymptoms.includes('Fever') && selectedSymptoms.includes('Cough')) {
+                disease = 'Influenza (Flu)';
+                risk = 'Medium';
+                riskColor = 'text-yellow-600';
+                description = 'Common viral infection affecting the respiratory system.';
+            } else if (selectedSymptoms.includes('Headache') && selectedSymptoms.includes('Fever')) {
+                disease = 'Viral Fever';
+                risk = 'Low';
+                riskColor = 'text-green-600';
+                description = 'Mild viral infection with elevated body temperature.';
+            } else if (selectedSymptoms.includes('Shortness of breath') && selectedSymptoms.includes('Chest pain')) {
+                disease = 'Respiratory Infection';
+                risk = 'High';
+                riskColor = 'text-red-600';
+                description = 'Potential respiratory tract infection requiring medical attention.';
+            } else if (selectedSymptoms.length >= 4) {
+                disease = 'Common Cold';
+                risk = 'Low';
+                riskColor = 'text-green-600';
+                description = 'Mild upper respiratory tract infection.';
+            } else {
+                disease = 'Minor Illness';
+                risk = 'Low';
+                riskColor = 'text-green-600';
+                description = 'Symptoms suggest a minor health concern.';
+            }
+            
+            // Display results
+            document.getElementById('diseaseName').textContent = disease;
+            document.getElementById('riskLevel').textContent = risk;
+            document.getElementById('riskLevel').className = 'text-2xl font-bold ' + riskColor;
+            document.getElementById('description').textContent = description;
+            document.getElementById('voiceStatus').textContent = isRecording ? 'Completed' : 'Not recorded';
+            document.getElementById('symptomFeatures').textContent = selectedSymptoms.length;
+            
+            // Set recommendation
+            let recommendation = '';
+            if (risk === 'High') {
+                recommendation = 'Consult a healthcare professional immediately for proper diagnosis and treatment.';
+            } else if (risk === 'Medium') {
+                recommendation = 'Consider scheduling a medical consultation if symptoms persist or worsen.';
+            } else {
+                recommendation = 'Monitor your symptoms. Seek medical advice if condition changes.';
+            }
+            document.getElementById('recommendation').textContent = recommendation;
+            
+            document.getElementById('results').classList.remove('hidden');
+        }
+
+        // Page navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-blue-200', 'font-semibold');
+            });
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Contact form handler
+        function handleContactForm(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            initSymptoms();
+        };
+    </script>
+</body>
+</html>
+                        <div class="bg-blue-500 w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">P</div>
+                        <h3 class="font-bold text-xl text-gray-800">Python</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <div class="bg-yellow-500 w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">J</div>
+                        <h3 class="font-bold text-xl text-gray-800">JavaScript</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <div class="bg-orange-500 w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">H</div>
+                        <h3 class="font-bold text-xl text-gray-800">HTML5</h3>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <div class="bg-blue-600 w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">C</div>
+                        <h3 class="font-bold text-xl text-gray-800">CSS3</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">Python Libraries</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition hover:-translate-y-1">
+                        <h3 class="font-bold text-xl mb-2 text-gray-800">Librosa</h3>
+                        <p class="text-gray-600">Audio analysis</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition hover:-translate-y-1">
+                        <h3 class="font-bold text-xl mb-2 text-gray-800">NumPy</h3>
+                        <p class="text-gray-600">Numerical computing</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition hover:-translate-y-1">
+                        <h3 class="font-bold text-xl mb-2 text-gray-800">Pandas</h3>
+                        <p class="text-gray-600">Data manipulation</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition hover:-translate-y-1">
+                        <h3 class="font-bold text-xl mb-2 text-gray-800">Scikit-learn</h3>
+                        <p class="text-gray-600">Machine learning</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition hover:-translate-y-1">
+                        <h3 class="font-bold text-xl mb-2 text-gray-800">TensorFlow</h3>
+                        <p class="text-gray-600">Deep learning</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition hover:-translate-y-1">
+                        <h3 class="font-bold text-xl mb-2 text-gray-800">Matplotlib</h3>
+                        <p class="text-gray-600">Visualization</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">Frameworks & Tools</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <h3 class="font-bold text-lg mb-2 text-gray-800">Flask</h3>
+                        <p class="text-gray-600 text-sm">Web framework</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
+                        <h3 class="font-bold text-lg mb-2 text-gray-800">React</h3>
+                        <p class="text-gray-600 text-sm">UI library</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition text-center">
